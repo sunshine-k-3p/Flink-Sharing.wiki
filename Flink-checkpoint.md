@@ -24,7 +24,7 @@ checkpoint具体执行逻辑分很多种，具体如下:
 ![](flink-checkpoint/5_1.jpg)  
 preformCheckpoint是具体执⾏checkpoint的逻辑，以StreamTask为例:  
 ![](flink-checkpoint/5_2.jpg)  
-在checkpointState方法中调⽤用executeCheckpointing.
- StreamOperator的snapshotState(long checkpointId,long timestamp,CheckpointOptions checkpointOptions)⽅方法最终由它的⼦子类AbstractStreamOperator给出了了⼀一个final实现。
+在checkpointState方法中调用executeCheckpointing.
+ StreamOperator的snapshotState(long checkpointId,long timestamp,CheckpointOptions checkpointOptions)⽅方法最终由它的⼦类AbstractStreamOperator给出了一个final实现。
 ![](flink-checkpoint/6_1.jpg)
 由此，可以看出checkpoint最终使用keyed State或者Operator State通过算子本身的性质去判断。
