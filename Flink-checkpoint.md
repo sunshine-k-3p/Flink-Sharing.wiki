@@ -13,9 +13,9 @@ pendingcheckpoint表示⼀一个待处理理的检查点，每个pendingcheckpoi
 发送这个checkpoint的checkpointID和timestamp到各个对应的executor,也就是给各个TaskManger发⼀一 个TriggerCheckpoint类型的消息。
 其中，for (Execution execution: executions) 这⾥里里⾯面的executions⾥里里⾯面是所有的输⼊入节点，也就是flink source节点，所以checkpoint这些barrier 时间⾸首先从jobmanager发送给了了所有的source task
 4. checkpoint处理理逻辑 TriggerCheckpoint消息进⼊入TaskManager的处理理路路径为 handleMessage -> handleCheckpointingMessage -> Task.triggerCheckpointBarrier
-![](flink-checkpoint/4_1.jpg)
-checkpoint具体执⾏行行逻辑分很多种，具体如下:
-![](flink-checkpoint/5_1.jpg)
+![](flink-checkpoint/4_1.jpg)   
+checkpoint具体执⾏行行逻辑分很多种，具体如下:    
+![](flink-checkpoint/5_1.jpg). 
 preformCheckpoint是具体执⾏checkpoint的逻辑，以StreamTask为例例:
 ![](flink-checkpoint/5_2.jpg)
 在checkpointState⽅方法中调⽤用executeCheckpointing.
